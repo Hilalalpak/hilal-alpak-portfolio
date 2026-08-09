@@ -1,0 +1,101 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import BlogCard from "../../components/BlogCard.astro";
+import SocialLinks from "../../components/SocialLinks.astro";
+import { site, siteText } from "../../data/site";
+import { projects } from "../../data/content.tr";
+import { useTranslations } from "../../i18n/ui";
+
+const lang = "tr" as const;
+const t = useTranslations(lang);
+
+const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
+const latestPosts = (await getCollection("blog", ({ id, data }) => !data.draft && id.startsWith("tr/")))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-kicker">{siteText[lang].role}</p>
+        <h1>{t("home.heroPrefix")} <span>{t("home.heroSpan")}</span></h1>
+        <p class="hero-copy">{t("home.heroCopy")}</p>
+        <SocialLinks />
+      </div>
+
+      <aside class="hero-panel" aria-label="Güncel bilgiler">
+        <p class="hero-panel-title">{t("home.currentContext")}</p>
+        <dl class="fact-list">
+          <div class="fact-row">
+            <dt>{t("home.factRole")}</dt>
+            <dd>{t("home.factRoleValue")}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{t("home.factBuilding")}</dt>
+            <dd>{t("home.factBuildingValue")}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{t("home.factFocus")}</dt>
+            <dd>{t("home.factFocusValue")}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{t("home.factBased")}</dt>
+            <dd>{site.location}</dd>
+          </div>
+          <div class="fact-row">
+            <dt>{t("home.factOpenTo")}</dt>
+            <dd>{siteText[lang].availability}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-block reveal">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <h2 class="section-title">{t("home.section01")}</h2>
+        <a class="section-link" href="/tr/projects/">{t("home.allProjects")}</a>
+      </div>
+
+      <div class="project-grid reveal-stagger">
+        {featuredProjects.map((project, index) => <ProjectCard project={project} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block reveal">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <h2 class="section-title">{t("home.section02")}</h2>
+        <a class="section-link" href="/tr/blog/">{t("home.allNotes")}</a>
+      </div>
+
+      {latestPosts.length > 0 ? (
+        <div class="notes-list reveal-stagger">
+          {latestPosts.map((post) => <BlogCard post={post} />)}
+        </div>
+      ) : (
+        <p class="note-description">{t("home.notesComingSoon")}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section-block reveal">
+    <div class="container contact-strip">
+      <div>
+        <h2>{t("home.contactHeading")}</h2>
+        <p>{t("home.contactCopy")}</p>
+      </div>
+      <a class="contact-email" href={`mailto:${site.email}`}>
+        {site.email}<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectCard from "../../../components/ProjectCard.astro";
+import { projects } from "../../../data/content.tr";
+import { useTranslations } from "../../../i18n/ui";
+
+const lang = "tr" as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t("projects.metaTitle")} description={t("projects.metaDescription")}>
+  <section class="container">
+    <header class="page-intro">
+      <p class="mono-label">{t("projects.monoLabel")}</p>
+      <h1>{t("projects.title")}</h1>
+      <p>{t("projects.intro")}</p>
+    </header>
+
+    <div class="project-grid reveal-stagger pb-24">
+      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+  </section>
+</BaseLayout>

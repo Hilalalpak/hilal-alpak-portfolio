@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { type UILang } from "../i18n/ui";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const lang = (Astro.currentLocale ?? "en") as UILang;
+const slug = post.id.replace(/^(en|tr)\//, "");
+const href = lang === "tr" ? `/tr/blog/${slug}/` : `/blog/${slug}/`;
+
+const date = new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en", {
+  day: "2-digit",
+  month: "short",
+  year: "numeric",
+}).format(post.data.publishedAt);
+const visibleTags = post.data.tags.slice(0, 3).join(" / ");
+---
+
+<a class="note-row" href={href}>
+  <time class="note-date" datetime={post.data.publishedAt.toISOString()}>{date}</time>
+  <div>
+    <h2 class="note-title">{post.data.title}</h2>
+    <p class="note-description">{post.data.description}</p>
+  </div>
+  <p class="note-tags">{visibleTags}</p>
+  <span class="note-arrow" aria-hidden="true">→</span>
+</a>

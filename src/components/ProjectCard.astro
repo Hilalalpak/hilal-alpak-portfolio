@@ -1,0 +1,45 @@
+---
+import type { Project } from "../data/types";
+import { useTranslations, type UILang } from "../i18n/ui";
+
+interface Props {
+  project: Project;
+  index?: number;
+}
+
+const { project, index = 0 } = Astro.props;
+const projectNumber = String(index + 1).padStart(2, "0");
+
+const lang = (Astro.currentLocale ?? "en") as UILang;
+const t = useTranslations(lang);
+---
+
+<article class="project-card">
+  <div class="project-meta">
+    <span>{projectNumber}</span>
+    <span>{project.status} · {project.year}</span>
+  </div>
+
+  <h2 class="project-title">{project.title}</h2>
+  <p class="project-subtitle">{project.subtitle}</p>
+  <p class="project-summary">{project.summary}</p>
+
+  <p class="project-focus">
+    <strong>{t("project.engineeringFocus")}</strong>
+    {project.focus}
+  </p>
+
+  {project.metrics && project.metrics.length > 0 && (
+    <ul class="project-metrics">
+      {project.metrics.map((metric) => <li>{metric}</li>)}
+    </ul>
+  )}
+
+  <div class="project-footer">
+    <p class="project-stack">{project.stack.join(" · ")}</p>
+    <div class="project-actions">
+      <a href={project.githubUrl} target="_blank" rel="noreferrer">{t("project.viewRepo")}</a>
+      <span class="project-arrow" aria-hidden="true">→</span>
+    </div>
+  </div>
+</article>

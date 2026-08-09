@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { skills } from "../../../data/content.tr";
+import { useTranslations } from "../../../i18n/ui";
+
+const lang = "tr" as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t("skills.metaTitle")} description={t("skills.metaDescription")}>
+  <section class="container pb-24">
+    <header class="page-intro">
+      <p class="mono-label">{t("skills.monoLabel")}</p>
+      <h1>{t("skills.title")}</h1>
+      <p>{t("skills.intro")}</p>
+    </header>
+
+    <div class="skills-groups reveal-stagger">
+      {skills.map((group) => (
+        <div class="skill-group">
+          <p class="mono-label">{group.category}</p>
+          <div class="skill-tags">
+            {group.items.map((item) => <span class="skill-tag">{item}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

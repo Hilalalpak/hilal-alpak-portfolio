@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExperienceCard from "../../components/ExperienceCard.astro";
+import { site } from "../../data/site";
+import { certifications, education, experience } from "../../data/content.en";
+import { useTranslations } from "../../i18n/ui";
+
+const lang = "en" as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t("about.metaTitle")} description={t("about.metaDescription")}>
+  <section class="container">
+    <header class="page-intro">
+      <p class="mono-label">{t("about.monoLabel")}</p>
+      <h1>{t("about.title")}</h1>
+      <p>{t("about.intro")}</p>
+    </header>
+
+    <div class="about-block reveal">
+      <h2 class="section-title">{t("about.expertiseHeading")}</h2>
+      <div class="expertise-grid">
+        <article class="expertise-card">
+          <h3>{t("about.expertise1Title")}</h3>
+          <p>{t("about.expertise1Body")}</p>
+        </article>
+        <article class="expertise-card">
+          <h3>{t("about.expertise2Title")}</h3>
+          <p>{t("about.expertise2Body")}</p>
+        </article>
+        <article class="expertise-card">
+          <h3>{t("about.expertise3Title")}</h3>
+          <p>{t("about.expertise3Body")}</p>
+        </article>
+        <article class="expertise-card">
+          <h3>{t("about.expertise4Title")}</h3>
+          <p>{t("about.expertise4Body")}</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="about-block reveal">
+      <div class="about-heading">
+        <h2 class="section-title">{t("about.experienceHeading")}</h2>
+        <a class="section-link" href={site.resumeUrl} target="_blank" rel="noreferrer">{t("about.downloadResume")}</a>
+      </div>
+      <div class="experience-list reveal-stagger">
+        {experience.map((item) => <ExperienceCard item={item} />)}
+      </div>
+    </div>
+
+    <div class="about-block reveal pb-24">
+      <h2 class="section-title">{t("about.educationHeading")}</h2>
+      <div class="education-grid">
+        <div>
+          <p class="mono-label">{t("about.educationLabel")}</p>
+          <ul class="education-list">
+            {education.map((item) => (
+              <li>
+                <p class="education-program">{item.program}</p>
+                <p class="education-meta">{item.institution} · {item.period}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="mono-label">{t("about.certificationsLabel")}</p>
+          <ul class="certification-list">
+            {certifications.map((cert) => <li>{cert}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

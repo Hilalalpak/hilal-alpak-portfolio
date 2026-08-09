@@ -1,0 +1,30 @@
+---
+import { site } from "../data/site";
+import { useTranslations, type UILang } from "../i18n/ui";
+
+const lang = (Astro.currentLocale ?? "en") as UILang;
+const t = useTranslations(lang);
+
+const links = [
+  { label: t("social.email"), href: `mailto:${site.email}` },
+  { label: t("social.linkedin"), href: site.linkedin, external: true },
+  { label: t("social.github"), href: site.github, external: true },
+  { label: t("social.medium"), href: site.medium, external: true },
+  { label: t("social.kaggle"), href: site.kaggle, external: true },
+  { label: t("social.upwork"), href: site.upwork, external: true },
+  ...(site.resumeUrl ? [{ label: t("social.resume"), href: site.resumeUrl, external: true }] : []),
+];
+---
+
+<div class="social-links">
+  {links.map((link) => (
+    <a
+      class="social-link"
+      href={link.href}
+      target={link.external ? "_blank" : undefined}
+      rel={link.external ? "noreferrer" : undefined}
+    >
+      {link.label}<span aria-hidden="true">↗</span>
+    </a>
+  ))}
+</div>

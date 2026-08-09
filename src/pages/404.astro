@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { useTranslations } from "../i18n/ui";
+
+const lang = "en" as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title="Page not found — Hilal Alpak">
+  <section class="container py-24 sm:py-32">
+    <p class="mono-label">{t("notFound.label")}</p>
+    <h1 class="mt-4 max-w-3xl text-5xl font-bold tracking-[-0.055em] sm:text-7xl">{t("notFound.title")}</h1>
+    <p class="mt-6 max-w-xl text-lg text-[var(--muted)]">{t("notFound.body")}</p>
+    <a class="social-link mt-8" href="/">{t("notFound.cta")} <span aria-hidden="true">→</span></a>
+  </section>
+</BaseLayout>

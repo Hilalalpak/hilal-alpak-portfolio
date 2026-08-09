@@ -1,0 +1,19 @@
+---
+import type { ExperienceItem } from "../data/types";
+
+interface Props {
+  item: ExperienceItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="experience-row">
+  <p class="experience-period">{item.period}</p>
+  <div>
+    <h3 class="experience-role">{item.role}</h3>
+    <p class="experience-org">{item.org}</p>
+    <p class="experience-summary">{item.summary}</p>
+  </div>
+  <p class="experience-type">{item.type}</p>
+</article>

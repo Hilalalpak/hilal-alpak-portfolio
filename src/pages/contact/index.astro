@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { site, siteText } from "../../data/site";
+import { useTranslations } from "../../i18n/ui";
+
+const lang = "en" as const;
+const t = useTranslations(lang);
+
+const links = [
+  { label: t("social.email"), value: site.email, href: `mailto:${site.email}` },
+  { label: t("social.linkedin"), value: "linkedin.com/in/hilalalpak", href: site.linkedin },
+  { label: t("social.github"), value: "github.com/Hilalalpak", href: site.github },
+  { label: t("social.kaggle"), value: "kaggle.com/hilalalpak", href: site.kaggle },
+  { label: t("social.medium"), value: "medium.com/@hhilalalpak", href: site.medium },
+  { label: t("social.upwork"), value: "upwork.com", href: site.upwork },
+];
+---
+
+<BaseLayout title={t("contact.metaTitle")} description={t("contact.metaDescription")}>
+  <section class="container pb-24">
+    <header class="page-intro">
+      <p class="mono-label">{t("contact.monoLabel")}</p>
+      <h1>{t("contact.title")}</h1>
+      <p>Open to {siteText[lang].availability.toLowerCase()}. {t("contact.introSuffix")}</p>
+    </header>
+
+    <div class="contact-list reveal-stagger">
+      {links.map((link) => (
+        <a
+          class="contact-row"
+          href={link.href}
+          target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+          rel={link.href.startsWith("mailto:") ? undefined : "noreferrer"}
+        >
+          <span class="contact-row-label">{link.label}</span>
+          <span class="contact-row-value">{link.value}</span>
+          <span class="contact-row-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

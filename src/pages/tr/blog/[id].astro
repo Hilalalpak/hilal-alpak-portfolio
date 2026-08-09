@@ -1,0 +1,45 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { useTranslations } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ id, data }) => !data.draft && id.startsWith("tr/"));
+  return posts.map((post) => ({
+    params: { id: post.id.replace(/^tr\//, "") },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const lang = "tr" as const;
+const t = useTranslations(lang);
+const publishedAt = new Intl.DateTimeFormat("tr-TR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+}).format(post.data.publishedAt);
+---
+
+<BaseLayout title={`${post.data.title} — Hilal Alpak`} description={post.data.description}>
+  <article class="container py-16 sm:py-24">
+    <header class="article-header">
+      <a class="mono-label" href="/tr/blog/">{t("blog.backToNotes")}</a>
+      <h1>{post.data.title}</h1>
+      <p class="article-description">{post.data.description}</p>
+      <div class="article-meta">
+        <time datetime={post.data.publishedAt.toISOString()}>{publishedAt}</time>
+        <span>{post.data.tags.join(" / ")}</span>
+      </div>
+    </header>
+
+    <div class="prose mx-auto max-w-3xl pt-10">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

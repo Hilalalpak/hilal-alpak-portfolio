@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+import { useTranslations, type UILang } from "../i18n/ui";
+
+const lang = (Astro.currentLocale ?? "en") as UILang;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {site.name} · {t("footer.builtWith")}</p>
+    <div class="footer-links">
+      <a href={`mailto:${site.email}`}>{t("social.email")}</a>
+      <a href={site.linkedin} target="_blank" rel="noreferrer">{t("social.linkedin")}</a>
+      <a href={site.github} target="_blank" rel="noreferrer">{t("social.github")}</a>
+      <a href={site.medium} target="_blank" rel="noreferrer">{t("social.medium")}</a>
+      <a href={site.kaggle} target="_blank" rel="noreferrer">{t("social.kaggle")}</a>
+      <a href={site.upwork} target="_blank" rel="noreferrer">{t("social.upwork")}</a>
+    </div>
+  </div>
+</footer>
